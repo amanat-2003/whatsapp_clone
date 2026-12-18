@@ -1,0 +1,47 @@
+// ---------------------------------------------------------------------------
+// Rules for scheduled messages. PASTE this "match" block inside your existing
+// rules, inside:   match /databases/{database}/documents { ... }
+// (Firebase console -> Firestore Database -> Rules), then Publish.
+//
+// Important: if your project still uses "test mode" rules (allow read, write: if
+// request.time < ...), those allow everything and these rules add no protection.
+// Replace test mode with real rules before you launch.
+// ---------------------------------------------------------------------------
+    match /scheduledMessages/{id} {
+      function validSchedule(d) {
+        return d.senderId == request.auth.uid
+          && d.chatType in ['user', 'group']
+          && d.targetId is string && d.targetId.size() > 0
+          && d.text is string && d.text.size() > 0 && d.text.size() <= 4096
+          && d.sendAt is timestamp && d.occurrenceAt is timestamp && d.anchorAt is timestamp
+          && d.recurrence in ['none', 'daily', 'weekly', 'monthly']
+          && d.weekdays is list && d.weekdays.size() <= 7
+          && d.timezone is string
+          // Group messages: only members of the group can schedule into it.
+          && (d.chatType != 'group'
+              || request.auth.uid in get(/databases/$(database)/documents/groups/$(d.targetId)).data.groupMembersIds);
+      }
+
+      // Each user sees only their own scheduled messages.
+      allow read: if request.auth != null && resource.data.senderId == request.auth.uid;
+
+      allow create: if request.auth != null
+        && validSchedule(request.resource.data)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.attempts == 0
+        && request.resource.data.sentCount == 0;
+
+      // Edit, reschedule or cancel - never while the server is sending it.
+      allow update: if request.auth != null
+        && resource.data.senderId == request.auth.uid
+        && resource.data.status != 'processing'
+        && validSchedule(request.resource.data)
+        && request.resource.data.status in ['pending', 'cancelled']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+             'text', 'sendAt', 'occurrenceAt', 'anchorAt', 'recurrence', 'weekdays',
+             'timezone', 'status', 'attempts', 'lastError', 'updatedAt']);
+
+      allow delete: if request.auth != null
+        && resource.data.senderId == request.auth.uid
+        && resource.data.status != 'processing';
+    }

@@ -56,6 +56,8 @@ dependencies:
   swipe_to: ^1.0.5
   story_view: ^0.16.0
   http: ^1.2.1
+  # Added for scheduled messages (keeps repeats at the same local time):
+  flutter_timezone: '>=2.1.0 <6.0.0'
 
 dev_dependencies:
   flutter_test:

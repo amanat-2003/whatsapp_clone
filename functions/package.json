@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-clone-scheduler",
+  "description": "Sends scheduled chat messages on time (Cloud Functions for Firebase).",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.0.0",
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
