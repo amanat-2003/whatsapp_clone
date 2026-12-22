@@ -121,7 +121,8 @@ class _ScheduledList extends ConsumerWidget {
                         padding: EdgeInsets.all(32),
                         child: Text(
                           'No scheduled messages.\nType a message, then press and hold the send '
-                          'button to schedule it.',
+                          'button to schedule it.\n\nMessages are sent from this phone, so keep '
+                          'the app open at the scheduled time.',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: greyColor, height: 1.4),
                         ),

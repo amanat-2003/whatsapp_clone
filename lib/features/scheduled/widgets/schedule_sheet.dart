@@ -214,6 +214,21 @@ class _ScheduleSheetState extends State<_ScheduleSheet> {
                   Expanded(child: Text(_summary, style: const TextStyle(color: tabColor))),
                 ],
               ),
+              const SizedBox(height: 8),
+              const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline, color: greyColor, size: 18),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Sent from this phone. Keep the app open at that time. If it is '
+                      'closed, the message goes out as soon as you open the app again.',
+                      style: TextStyle(color: greyColor, fontSize: 12.5, height: 1.35),
+                    ),
+                  ),
+                ],
+              ),
               if (_error != null) ...[
                 const SizedBox(height: 8),
                 Text(_error!, style: const TextStyle(color: Colors.redAccent)),
