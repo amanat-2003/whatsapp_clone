@@ -31,15 +31,19 @@
         && request.resource.data.attempts == 0
         && request.resource.data.sentCount == 0;
 
-      // Edit, reschedule or cancel - never while the server is sending it.
+      // Edit, reschedule or cancel - and, because the app itself sends the
+      // messages, mark them sent or failed. Never while the optional server
+      // sender (functions/) is in the middle of sending one ("processing").
+      // Who a message goes to (senderId, chatType, targetId) can't be changed.
       allow update: if request.auth != null
         && resource.data.senderId == request.auth.uid
         && resource.data.status != 'processing'
         && validSchedule(request.resource.data)
-        && request.resource.data.status in ['pending', 'cancelled']
+        && request.resource.data.status in ['pending', 'cancelled', 'sent', 'failed']
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
              'text', 'sendAt', 'occurrenceAt', 'anchorAt', 'recurrence', 'weekdays',
-             'timezone', 'status', 'attempts', 'lastError', 'updatedAt']);
+             'timezone', 'status', 'attempts', 'lastError', 'updatedAt',
+             'sentCount', 'lastSentAt']);
 
       allow delete: if request.auth != null
         && resource.data.senderId == request.auth.uid

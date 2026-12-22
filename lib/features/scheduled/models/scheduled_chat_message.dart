@@ -41,7 +41,7 @@ DateTime firstSendTime(
   return d;
 }
 
-/// A message waiting to be sent by the server (collection: scheduledMessages).
+/// A message waiting to be sent (collection: scheduledMessages).
 class ScheduledChatMessage {
   const ScheduledChatMessage({
     required this.id,

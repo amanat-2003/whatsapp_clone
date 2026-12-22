@@ -12,7 +12,7 @@ A feature-rich, full-stack WhatsApp clone built with Flutter and Firebase, imple
 
 ---
 
-> **New: Scheduled messages.** Type a message, press and hold **Send**, and choose when it's delivered (once, daily, weekly on chosen days, or monthly). Setup and details: [SCHEDULING.md](SCHEDULING.md)
+> **New: Scheduled messages.** Type a message, press and hold **Send**, and choose when it's delivered (once, daily, weekly on chosen days, or monthly). The app sends them itself, so no paid Firebase plan is needed. Setup and details: [SCHEDULING.md](SCHEDULING.md)
 
 ## 📋 Table of Contents
 
