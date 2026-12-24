@@ -44,3 +44,6 @@ app.*.map.json
 
 firebase_options.dart
 utils.dart
+
+# Gradle output inside android/
+/android/build/

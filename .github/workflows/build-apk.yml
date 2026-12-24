@@ -1,0 +1,54 @@
+# Builds the Android app on GitHub's servers, so your own PC doesn't have to.
+# Runs after every push to main, or by hand: Actions tab > "Build Android APK" > Run workflow.
+# The finished app is under the run's "Artifacts" as whatsapp-clone-apk.
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      # lib/firebase_options.dart is kept out of the public repo; it comes from the
+      # FIREBASE_OPTIONS secret (Settings > Secrets and variables > Actions).
+      - name: Add Firebase settings
+        env:
+          FIREBASE_OPTIONS: ${{ secrets.FIREBASE_OPTIONS }}
+        run: |
+          if [ -z "$FIREBASE_OPTIONS" ]; then
+            echo "::error::Add the FIREBASE_OPTIONS secret first (see SCHEDULING.md)."
+            exit 1
+          fi
+          printf '%s\n' "$FIREBASE_OPTIONS" > lib/firebase_options.dart
+
+      - run: flutter pub get
+
+      # Debug build for 64-bit phones (almost every Android phone today).
+      - run: flutter build apk --debug --target-platform android-arm64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-clone-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 30

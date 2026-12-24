@@ -35,29 +35,37 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
-  firebase_core: ^2.24.2
-  flutter_riverpod: ^3.0.0-dev.3
+  firebase_core: ^5.1.0
+  # Pinned: the app's code is written for this exact Riverpod preview version.
+  flutter_riverpod: 3.0.0-dev.3
   country_picker: ^2.0.23
-  firebase_auth: ^4.15.3
-  cloud_firestore: ^4.13.6
+  firebase_auth: ^7.0.0
+  cloud_firestore: ^7.0.0
   image_picker: ^1.0.5
-  firebase_storage: ^11.5.6
+  firebase_storage: ^14.0.0
   flutter_contacts: ^1.1.7+1
-  uuid: ^3.0.7
-  intl: ^0.19.0
+  uuid: '>=3.0.7 <5.0.0'
+  intl: '>=0.19.0 <0.21.0'
   cached_network_image: ^3.3.1
-  cached_video_player: ^2.0.4
-  emoji_picker_flutter: ^1.6.3
-  enough_giphy_flutter: ^0.4.1
+  # cached_video_player was abandoned and no longer builds; using the official player.
+  video_player: ^2.9.0
+  emoji_picker_flutter: '>=4.0.0 <6.0.0'
+  enough_giphy_flutter: ^0.4.2
   path_provider: ^2.1.1
   permission_handler: ^11.0.0
-  flutter_sound: ^9.2.13
+  flutter_sound: ^9.28.0
   audioplayers: ^5.2.1
   swipe_to: ^1.0.5
   story_view: ^0.16.0
   http: ^1.2.1
   # Added for scheduled messages (keeps repeats at the same local time):
   flutter_timezone: '>=2.1.0 <6.0.0'
+
+# The GIF picker depends on enough_platform_widgets, whose latest release (1.1.2)
+# doesn't compile on Flutter 3.47; use the patched copy in third_party/.
+dependency_overrides:
+  enough_platform_widgets:
+    path: third_party/enough_platform_widgets
 
 dev_dependencies:
   flutter_test:
