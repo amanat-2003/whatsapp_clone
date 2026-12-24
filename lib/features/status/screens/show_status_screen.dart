@@ -169,7 +169,7 @@ class _ShowStatusScreenState extends State<ShowStatusScreen> {
                 Navigator.pop(context);
               }
             },
-            onStoryShow: (storyItem) {
+            onStoryShow: (storyItem, index) {
               int pos = storyItems.indexOf(storyItem);
 
               // the reason for doing setState only after the first

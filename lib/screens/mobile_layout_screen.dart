@@ -8,6 +8,7 @@ import 'package:whatsapp_clone/features/status/screens/add_status_screen.dart';
 import 'package:whatsapp_clone/features/status/screens/show_status_list_screen.dart';
 import 'package:whatsapp_clone/widgets/contacts_list.dart';
 import 'package:whatsapp_clone/features/groups/widgets/groups_list.dart';
+import 'package:whatsapp_clone/features/scheduled/services/scheduled_sender.dart';
 
 class MobileLayoutScreen extends ConsumerStatefulWidget {
   static const routeName = "/mobile-layout-screen";
@@ -21,12 +22,15 @@ class MobileLayoutScreen extends ConsumerStatefulWidget {
 class _MobileLayoutScreenState extends ConsumerState<MobileLayoutScreen>
     with WidgetsBindingObserver, TickerProviderStateMixin {
   late TabController tabBarController;
+  late final ScheduledSender scheduledSender;
 
   @override
   void initState() {
     super.initState();
     tabBarController = TabController(length: 4, vsync: this);
     WidgetsBinding.instance.addObserver(this);
+    // Sends your scheduled messages from this phone while the app is open.
+    scheduledSender = ref.read(scheduledSenderProvider)..start();
   }
 
   @override
@@ -35,6 +39,7 @@ class _MobileLayoutScreenState extends ConsumerState<MobileLayoutScreen>
     switch (state) {
       case AppLifecycleState.resumed:
         ref.read(authControllerProvider).setUserOnlineState(true);
+        scheduledSender.checkNow();
         break;
       case AppLifecycleState.detached:
       case AppLifecycleState.hidden:
@@ -47,6 +52,7 @@ class _MobileLayoutScreenState extends ConsumerState<MobileLayoutScreen>
 
   @override
   void dispose() {
+    scheduledSender.stop();
     super.dispose();
     tabBarController.dispose();
     WidgetsBinding.instance.removeObserver(this);
