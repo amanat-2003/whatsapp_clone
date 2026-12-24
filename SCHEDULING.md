@@ -127,6 +127,21 @@ You can switch it on at any time. The phone sender keeps working alongside it, a
 
 ---
 
+## Build the app on GitHub (no PC needed)
+
+If your PC is short on disk space or memory, GitHub can build the app for you (free for public repos).
+
+1. **Add your Firebase settings as a secret.** `lib/firebase_options.dart` isn't in the repo on purpose. Open it (`notepad lib\firebase_options.dart`), copy everything, then on GitHub go to your repo → **Settings → Secrets and variables → Actions → New repository secret**. Name: `FIREBASE_OPTIONS`, paste the file, then **Add secret**.
+2. **Add the app's fingerprint to Firebase** (needed for phone sign-in). Firebase console → ⚙ **Project settings** → **Your apps** → the Android app → **Add fingerprint**, and add both:
+   - SHA-1: `19:71:31:B9:7E:92:A7:C8:DF:ED:A1:A6:1D:DD:2A:DB:12:28:4E:8B`
+   - SHA-256: `71:B0:C6:66:78:00:11:5D:AE:DB:97:0C:36:0F:E9:D6:B5:46:A8:2C:F6:E4:21:64:43:58:DD:B1:05:D9:20:93`
+
+   These come from `android/app/debug.keystore`, the shared **debug** key every build uses (on GitHub and on your PC). Never use it for a store release.
+3. **Build:** every push to `main` builds automatically, or go to **Actions → Build Android APK → Run workflow**. It takes about 10–15 minutes.
+4. **Install:** open the finished run, download **whatsapp-clone-apk** under *Artifacts*, unzip it and install `app-debug.apk` on your phone (allow *Install unknown apps* when asked), or with the phone plugged in: `adb install app-debug.apk`.
+
+---
+
 ## Troubleshooting
 
 | Problem | Fix |
