@@ -4,6 +4,7 @@ import 'package:whatsapp_clone/colors.dart';
 import 'package:whatsapp_clone/features/auth/repository/is_loggedin_provider.dart';
 import 'package:whatsapp_clone/features/landing/screens/landing_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:whatsapp_clone/features/loading/providers/is_loading_provider.dart';
 import 'package:whatsapp_clone/features/loading/screens/loading_overlay.dart';
 import 'package:whatsapp_clone/router.dart';
@@ -15,6 +16,15 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // TESTING ONLY: skips Firebase's "Verifying you're not a robot" check so the
+  // test phone numbers (Firebase console > Authentication > Phone) sign in straight away.
+  // While this is true, REAL phone numbers can't sign in. Set it to false before
+  // sharing the app with real users.
+  const useTestPhoneNumbersOnly = true;
+  if (useTestPhoneNumbersOnly) {
+    await FirebaseAuth.instance.setSettings(appVerificationDisabledForTesting: true);
+  }
 
   runApp(
     const ProviderScope(
