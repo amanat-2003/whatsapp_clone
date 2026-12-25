@@ -7,6 +7,7 @@ import 'package:whatsapp_clone/features/auth/controller/auth_controller.dart';
 import 'package:whatsapp_clone/features/chat/widgets/bottom_text_field.dart';
 import 'package:whatsapp_clone/models/user_model.dart';
 import 'package:whatsapp_clone/features/chat/widgets/chat_list.dart';
+import 'package:whatsapp_clone/features/scheduled/widgets/scheduled_list_sheet.dart';
 
 class MobileChatScreen extends ConsumerWidget {
   static const routeName = "/mobile-chat-screen";
@@ -53,6 +54,7 @@ class MobileChatScreen extends ConsumerWidget {
         ),
         centerTitle: false,
         actions: [
+          ScheduledMessagesButton(chatType: 'user', targetId: uid),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.video_call),

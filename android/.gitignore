@@ -11,3 +11,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Shared debug signing key used by the GitHub build, so the SHA-1 registered in
+# Firebase stays the same. Debug keys only; never commit a release keystore.
+!app/debug.keystore
